@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLink - Connecting Food with Purpose</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/landing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>FoodLink</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#impact" class="nav-link">Impact</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn-secondary">Login</a>
+                <a href="signup.html" class="btn-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Connecting</span>
+                    <span class="title-line highlight">Food with Purpose</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Transform surplus food into hope. FoodLink bridges the gap between 
+                    restaurants, supermarkets, and NGOs to reduce waste and fight hunger.
+                </p>
+                <div class="hero-buttons">
+                    <a href="signup.html" class="btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        Start Making Impact
+                    </a>
+                    <button class="btn-secondary btn-large" onclick="scrollToFeatures()">
+                        <i class="fas fa-play"></i>
+                        See How It Works
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="12500">0</div>
+                        <div class="stat-label">Meals Saved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="89">0</div>
+                        <div class="stat-label">Partner Organizations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="15">0</div>
+                        <div class="stat-label">Cities Active</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="card-avatar"></div>
+                        <div class="card-info">
+                            <div class="card-name">Green Restaurant</div>
+                            <div class="card-status">Active Donor</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="food-item">
+                            <div class="food-icon">🍕</div>
+                            <div class="food-details">
+                                <div class="food-name">Fresh Pizza</div>
+                                <div class="food-quantity">15 servings</div>
+                            </div>
+                        </div>
+                        <div class="impact-badge">
+                            <i class="fas fa-heart"></i>
+                            <span>Feeding 15 families</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How FoodLink Works</h2>
+                <p class="section-subtitle">
+                    A simple, powerful platform that makes food redistribution effortless
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-delay="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Smart Food Recognition</h3>
+                    <p>AI-powered technology instantly identifies food type, quantity, and freshness to streamline donations.</p>
+                </div>
+                <div class="feature-card" data-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Location-Based Matching</h3>
+                    <p>Connect with nearby NGOs and ensure timely food pickup with our intelligent routing system.</p>
+                </div>
+                <div class="feature-card" data-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Impact Tracking</h3>
+                    <p>Real-time metrics show your contribution to reducing waste and feeding communities in need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="impact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Making Real Impact</h2>
+                <p class="section-subtitle">
+                    See how FoodLink is transforming communities across the globe
+                </p>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number" data-target="45000">0</div>
+                    <div class="impact-label">Meals Distributed</div>
+                    <div class="impact-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number" data-target="1200">0</div>
+                    <div class="impact-label">Tons of Food Saved</div>
+                    <div class="impact-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number" data-target="850">0</div>
+                    <div class="impact-label">Organizations Helped</div>
+                    <div class="impact-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number" data-target="25">0</div>
+                    <div class="impact-label">Cities Active</div>
+                    <div class="impact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About FoodLink</h2>
+                    <p>
+                        FoodLink was born from a simple observation: while millions go hungry, 
+                        tons of perfectly good food gets wasted every day. We're on a mission 
+                        to bridge this gap through technology and community.
+                    </p>
+                    <p>
+                        Our platform connects restaurants, supermarkets, and food producers 
+                        with local NGOs and community organizations, creating a sustainable 
+                        ecosystem that benefits everyone.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Zero waste commitment</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Community-driven impact</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transparent tracking</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card">
+                        <div class="card-image"></div>
+                        <div class="card-content">
+                            <h4>Join the Movement</h4>
+                            <p>Be part of the solution to global food waste and hunger.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FoodLink</span>
+                    </div>
+                    <p>Connecting food with purpose to create a sustainable future.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FoodLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>

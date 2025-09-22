@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLink - NGO Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/ngo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>FoodLink</span>
+            </div>
+            <div class="nav-user">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40x40/FF9800/ffffff?text=HC" alt="User">
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Hope Community Center</div>
+                    <div class="user-role">NGO Partner</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#notifications" onclick="showSection('notifications')">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                        <span class="notification-badge">3</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#map" onclick="showSection('map')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Donor Map</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#profile" onclick="showSection('profile')">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Profile Setup</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#impact" onclick="showSection('impact')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Impact Tracking</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#history" onclick="showSection('history')">
+                        <i class="fas fa-history"></i>
+                        <span>Pickup History</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Notifications Section -->
+            <section id="notifications" class="content-section active">
+                <div class="section-header">
+                    <h1>Available Donations</h1>
+                    <p>Fresh food donations waiting for pickup in your area.</p>
+                </div>
+
+                <div class="notifications-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="urgent">Urgent</button>
+                    <button class="filter-btn" data-filter="nearby">Nearby</button>
+                    <button class="filter-btn" data-filter="bulk">Bulk</button>
+                </div>
+
+                <div class="notifications-list">
+                    <div class="notification-card urgent" data-filter="urgent">
+                        <div class="notification-header">
+                            <div class="notification-priority urgent">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Urgent</span>
+                            </div>
+                            <div class="notification-time">2 hours ago</div>
+                        </div>
+                        <div class="notification-content">
+                            <div class="food-image">
+                                <img src="https://via.placeholder.com/80x80/FF5722/ffffff?text=🍕" alt="Food">
+                            </div>
+                            <div class="food-details">
+                                <h3>Fresh Pizza Slices</h3>
+                                <div class="food-meta">
+                                    <span class="food-quantity">15 servings</span>
+                                    <span class="food-distance">0.8 miles away</span>
+                                    <span class="food-pickup">Pickup within 1 hour</span>
+                                </div>
+                                <div class="donor-info">
+                                    <i class="fas fa-store"></i>
+                                    <span>Green Restaurant</span>
+                                    <div class="donor-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <p class="food-description">
+                                    Fresh pizza slices from lunch service. Still warm and ready for immediate distribution.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn-secondary" onclick="viewDetails('pizza')">
+                                <i class="fas fa-info-circle"></i>
+                                Details
+                            </button>
+                            <button class="btn-primary" onclick="claimDonation('pizza')">
+                                <i class="fas fa-hand-paper"></i>
+                                Claim Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="notification-card" data-filter="nearby">
+                        <div class="notification-header">
+                            <div class="notification-priority normal">
+                                <i class="fas fa-clock"></i>
+                                <span>Available</span>
+                            </div>
+                            <div class="notification-time">4 hours ago</div>
+                        </div>
+                        <div class="notification-content">
+                            <div class="food-image">
+                                <img src="https://via.placeholder.com/80x80/4CAF50/ffffff?text=🥗" alt="Food">
+                            </div>
+                            <div class="food-details">
+                                <h3>Mixed Garden Salads</h3>
+                                <div class="food-meta">
+                                    <span class="food-quantity">8 servings</span>
+                                    <span class="food-distance">1.2 miles away</span>
+                                    <span class="food-pickup">Pickup within 3 hours</span>
+                                </div>
+                                <div class="donor-info">
+                                    <i class="fas fa-store"></i>
+                                    <span>Fresh Market Co.</span>
+                                    <div class="donor-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.6</span>
+                                    </div>
+                                </div>
+                                <p class="food-description">
+                                    Fresh mixed salads with seasonal vegetables. Perfect for healthy meal distribution.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn-secondary" onclick="viewDetails('salad')">
+                                <i class="fas fa-info-circle"></i>
+                                Details
+                            </button>
+                            <button class="btn-primary" onclick="claimDonation('salad')">
+                                <i class="fas fa-hand-paper"></i>
+                                Claim Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="notification-card bulk" data-filter="bulk">
+                        <div class="notification-header">
+                            <div class="notification-priority bulk">
+                                <i class="fas fa-boxes"></i>
+                                <span>Bulk</span>
+                            </div>
+                            <div class="notification-time">6 hours ago</div>
+                        </div>
+                        <div class="notification-content">
+                            <div class="food-image">
+                                <img src="https://via.placeholder.com/80x80/2196F3/ffffff?text=🍞" alt="Food">
+                            </div>
+                            <div class="food-details">
+                                <h3>Artisan Bread Collection</h3>
+                                <div class="food-meta">
+                                    <span class="food-quantity">25 servings</span>
+                                    <span class="food-distance">2.1 miles away</span>
+                                    <span class="food-pickup">Pickup within 5 hours</span>
+                                </div>
+                                <div class="donor-info">
+                                    <i class="fas fa-store"></i>
+                                    <span>Downtown Bakery</span>
+                                    <div class="donor-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9</span>
+                                    </div>
+                                </div>
+                                <p class="food-description">
+                                    Assorted artisan breads including sourdough, whole wheat, and multigrain varieties.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn-secondary" onclick="viewDetails('bread')">
+                                <i class="fas fa-info-circle"></i>
+                                Details
+                            </button>
+                            <button class="btn-primary" onclick="claimDonation('bread')">
+                                <i class="fas fa-hand-paper"></i>
+                                Claim Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section id="map" class="content-section">
+                <div class="section-header">
+                    <h1>Donor Map</h1>
+                    <p>Discover nearby food donors and track your pickup routes.</p>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-controls">
+                        <div class="map-filters">
+                            <button class="map-filter-btn active" data-type="all">
+                                <i class="fas fa-circle"></i>
+                                All Donors
+                            </button>
+                            <button class="map-filter-btn" data-type="restaurant">
+                                <i class="fas fa-utensils"></i>
+                                Restaurants
+                            </button>
+                            <button class="map-filter-btn" data-type="market">
+                                <i class="fas fa-store"></i>
+                                Markets
+                            </button>
+                            <button class="map-filter-btn" data-type="bakery">
+                                <i class="fas fa-bread-slice"></i>
+                                Bakeries
+                            </button>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color urgent"></div>
+                                <span>Urgent Pickup</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color available"></div>
+                                <span>Available</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color bulk"></div>
+                                <span>Bulk Donation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="donorMap" class="map"></div>
+                </div>
+
+                <div class="map-sidebar">
+                    <h3>Nearby Donations</h3>
+                    <div class="nearby-list">
+                        <div class="nearby-item urgent">
+                            <div class="nearby-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="nearby-details">
+                                <div class="nearby-name">Green Restaurant</div>
+                                <div class="nearby-distance">0.8 miles</div>
+                                <div class="nearby-food">Pizza Slices • 15 servings</div>
+                            </div>
+                        </div>
+                        <div class="nearby-item">
+                            <div class="nearby-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="nearby-details">
+                                <div class="nearby-name">Fresh Market Co.</div>
+                                <div class="nearby-distance">1.2 miles</div>
+                                <div class="nearby-food">Mixed Salads • 8 servings</div>
+                            </div>
+                        </div>
+                        <div class="nearby-item bulk">
+                            <div class="nearby-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="nearby-details">
+                                <div class="nearby-name">Downtown Bakery</div>
+                                <div class="nearby-distance">2.1 miles</div>
+                                <div class="nearby-food">Artisan Bread • 25 servings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="section-header">
+                    <h1>Organization Profile</h1>
+                    <p>Complete your profile to help donors understand your mission.</p>
+                </div>
+
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <img src="https://via.placeholder.com/120x120/FF9800/ffffff?text=HC" alt="Organization">
+                                <button class="avatar-upload">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-info">
+                                <h2>Hope Community Center</h2>
+                                <div class="profile-status">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Verified Organization</span>
+                                </div>
+                                <div class="profile-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                                    <span><i class="fas fa-users"></i> 500+ families served</span>
+                                    <span><i class="fas fa-calendar"></i> Active since 2018</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="profile-form">
+                            <div class="form-section">
+                                <h3>Basic Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Organization Name</label>
+                                        <input type="text" value="Hope Community Center" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Organization Type</label>
+                                        <select required>
+                                            <option value="food-bank">Food Bank</option>
+                                            <option value="shelter">Homeless Shelter</option>
+                                            <option value="community-center" selected>Community Center</option>
+                                            <option value="church">Religious Organization</option>
+                                            <option value="school">Educational Institution</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Contact Person</label>
+                                        <input type="text" value="Sarah Johnson" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" value="(555) 123-4567" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" value="sarah@hopecommunity.org" required>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Location & Service Area</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Address</label>
+                                        <input type="text" value="123 Community Street, San Francisco, CA 94102" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Service Radius (miles)</label>
+                                        <select>
+                                            <option value="5">5 miles</option>
+                                            <option value="10" selected>10 miles</option>
+                                            <option value="15">15 miles</option>
+                                            <option value="20">20 miles</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Operating Hours</label>
+                                    <div class="hours-input">
+                                        <div class="day-hours">
+                                            <span>Monday - Friday</span>
+                                            <input type="time" value="09:00"> - <input type="time" value="17:00">
+                                        </div>
+                                        <div class="day-hours">
+                                            <span>Saturday</span>
+                                            <input type="time" value="10:00"> - <input type="time" value="15:00">
+                                        </div>
+                                        <div class="day-hours">
+                                            <span>Sunday</span>
+                                            <input type="time" value="12:00"> - <input type="time" value="16:00">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Organization Details</h3>
+                                <div class="form-group">
+                                    <label>Mission Statement</label>
+                                    <textarea rows="4" placeholder="Describe your organization's mission and goals...">At Hope Community Center, we believe that no one should go hungry. Our mission is to provide nutritious meals and support services to families and individuals in need, fostering a stronger, more compassionate community.</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Services Provided</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" checked>
+                                            <span>Food Distribution</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" checked>
+                                            <span>Emergency Food Assistance</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" checked>
+                                            <span>Community Meals</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox">
+                                            <span>Nutrition Education</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox">
+                                            <span>Cooking Classes</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Target Population</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" checked>
+                                            <span>Families with Children</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" checked>
+                                            <span>Senior Citizens</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" checked>
+                                            <span>Homeless Individuals</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox">
+                                            <span>Immigrant Families</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <section id="impact" class="content-section">
+                <div class="section-header">
+                    <h1>Impact Tracking</h1>
+                    <p>Monitor your organization's contribution to fighting hunger.</p>
+                </div>
+
+                <div class="impact-overview">
+                    <div class="impact-stats">
+                        <div class="impact-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="1247">0</div>
+                                <div class="stat-label">Meals Distributed</div>
+                                <div class="stat-change positive">+23% this month</div>
+                            </div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="389">0</div>
+                                <div class="stat-label">Families Helped</div>
+                                <div class="stat-change positive">+15% this month</div>
+                            </div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-weight-hanging"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="456">0</div>
+                                <div class="stat-label">Pounds Received</div>
+                                <div class="stat-change positive">+18% this month</div>
+                            </div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="28">0</div>
+                                <div class="stat-label">Donor Partners</div>
+                                <div class="stat-change positive">+3 new partners</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-charts">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Monthly Distribution</h3>
+                            <div class="chart-period">
+                                <select id="impactPeriodSelect">
+                                    <option value="3months">Last 3 Months</option>
+                                    <option value="6months">Last 6 Months</option>
+                                    <option value="1year">Last Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Food Categories Received</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="foodCategoriesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-breakdown">
+                    <h3>Detailed Impact</h3>
+                    <div class="breakdown-grid">
+                        <div class="breakdown-card">
+                            <div class="breakdown-header">
+                                <h4>This Month</h4>
+                                <span class="breakdown-period">December 2024</span>
+                            </div>
+                            <div class="breakdown-content">
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Total Pickups:</span>
+                                    <span class="breakdown-value">45</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Average Response Time:</span>
+                                    <span class="breakdown-value">1.2 hours</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Success Rate:</span>
+                                    <span class="breakdown-value">94%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="breakdown-card">
+                            <div class="breakdown-header">
+                                <h4>Community Impact</h4>
+                                <span class="breakdown-period">All Time</span>
+                            </div>
+                            <div class="breakdown-content">
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Families Served:</span>
+                                    <span class="breakdown-value">2,847</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Meals Provided:</span>
+                                    <span class="breakdown-value">8,942</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Food Waste Prevented:</span>
+                                    <span class="breakdown-value">3.2 tons</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="content-section">
+                <div class="section-header">
+                    <h1>Pickup History</h1>
+                    <p>Track all your successful food pickups and donations.</p>
+                </div>
+
+                <div class="history-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="this-week">This Week</button>
+                    <button class="filter-btn" data-filter="this-month">This Month</button>
+                    <button class="filter-btn" data-filter="bulk">Bulk Pickups</button>
+                </div>
+
+                <div class="history-list">
+                    <div class="history-item" data-filter="this-week">
+                        <div class="history-image">
+                            <img src="https://via.placeholder.com/80x80/FF9800/ffffff?text=🍕" alt="Pickup">
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Fresh Pizza Slices</div>
+                            <div class="history-meta">
+                                <span class="history-date">Today, 3:15 PM</span>
+                                <span class="history-quantity">15 servings</span>
+                                <span class="history-donor">Green Restaurant</span>
+                            </div>
+                            <div class="history-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Successfully distributed</span>
+                            </div>
+                        </div>
+                        <div class="history-impact">
+                            <div class="impact-number">15</div>
+                            <div class="impact-label">meals provided</div>
+                        </div>
+                    </div>
+
+                    <div class="history-item" data-filter="this-week">
+                        <div class="history-image">
+                            <img src="https://via.placeholder.com/80x80/4CAF50/ffffff?text=🥗" alt="Pickup">
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Mixed Garden Salads</div>
+                            <div class="history-meta">
+                                <span class="history-date">Yesterday, 1:45 PM</span>
+                                <span class="history-quantity">8 servings</span>
+                                <span class="history-donor">Fresh Market Co.</span>
+                            </div>
+                            <div class="history-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Successfully distributed</span>
+                            </div>
+                        </div>
+                        <div class="history-impact">
+                            <div class="impact-number">8</div>
+                            <div class="impact-label">meals provided</div>
+                        </div>
+                    </div>
+
+                    <div class="history-item bulk" data-filter="bulk">
+                        <div class="history-image">
+                            <img src="https://via.placeholder.com/80x80/2196F3/ffffff?text=🍞" alt="Pickup">
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Artisan Bread Collection</div>
+                            <div class="history-meta">
+                                <span class="history-date">2 days ago, 4:30 PM</span>
+                                <span class="history-quantity">25 servings</span>
+                                <span class="history-donor">Downtown Bakery</span>
+                            </div>
+                            <div class="history-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Successfully distributed</span>
+                            </div>
+                        </div>
+                        <div class="history-impact">
+                            <div class="impact-number">25</div>
+                            <div class="impact-label">meals provided</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Claim Modal -->
+    <div id="claimModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Claim Donation</h2>
+                <span class="close" onclick="closeModal('claimModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="claim-details">
+                    <div class="claim-image">
+                        <img src="https://via.placeholder.com/120x120/FF9800/ffffff?text=🍕" alt="Food">
+                    </div>
+                    <div class="claim-info">
+                        <h3>Fresh Pizza Slices</h3>
+                        <div class="claim-meta">
+                            <span><i class="fas fa-store"></i> Green Restaurant</span>
+                            <span><i class="fas fa-map-marker-alt"></i> 0.8 miles away</span>
+                            <span><i class="fas fa-utensils"></i> 15 servings</span>
+                        </div>
+                        <p>Fresh pizza slices from lunch service. Still warm and ready for immediate distribution.</p>
+                    </div>
+                </div>
+                <form class="claim-form">
+                    <div class="form-group">
+                        <label>Estimated Pickup Time</label>
+                        <select required>
+                            <option value="30min">Within 30 minutes</option>
+                            <option value="1hour" selected>Within 1 hour</option>
+                            <option value="2hours">Within 2 hours</option>
+                            <option value="3hours">Within 3 hours</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pickup Notes</label>
+                        <textarea placeholder="Any special instructions or notes..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal('claimModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">Confirm Claim</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ngo.js"></script>
+</body>
+</html>

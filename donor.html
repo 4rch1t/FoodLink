@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLink - Donor Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/donor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>FoodLink</span>
+            </div>
+            <div class="nav-user">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40x40/4CAF50/ffffff?text=GR" alt="User">
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Green Restaurant</div>
+                    <div class="user-role">Donor</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#overview" onclick="showSection('overview')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#upload" onclick="showSection('upload')">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload Food</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#history" onclick="showSection('history')">
+                        <i class="fas fa-history"></i>
+                        <span>Donation History</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#impact" onclick="showSection('impact')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Impact Metrics</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#ngos" onclick="showSection('ngos')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Find NGOs</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back, Green Restaurant! Here's your impact summary.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-target="247">0</div>
+                            <div class="stat-label">Meals Donated</div>
+                            <div class="stat-change positive">+12% this week</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-target="89">0</div>
+                            <div class="stat-label">Pounds Saved</div>
+                            <div class="stat-change positive">+8% this week</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-target="156">0</div>
+                            <div class="stat-label">People Fed</div>
+                            <div class="stat-change positive">+15% this week</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-target="4.8">0</div>
+                            <div class="stat-label">Rating</div>
+                            <div class="stat-change neutral">Based on 23 reviews</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Donations</h3>
+                            <a href="#history" onclick="showSection('history')" class="card-link">View All</a>
+                        </div>
+                        <div class="donation-list">
+                            <div class="donation-item">
+                                <div class="donation-icon">🍕</div>
+                                <div class="donation-details">
+                                    <div class="donation-name">Fresh Pizza Slices</div>
+                                    <div class="donation-info">15 servings • 2 hours ago</div>
+                                </div>
+                                <div class="donation-status completed">Completed</div>
+                            </div>
+                            <div class="donation-item">
+                                <div class="donation-icon">🥗</div>
+                                <div class="donation-details">
+                                    <div class="donation-name">Mixed Salads</div>
+                                    <div class="donation-info">8 servings • 5 hours ago</div>
+                                </div>
+                                <div class="donation-status pending">Pending</div>
+                            </div>
+                            <div class="donation-item">
+                                <div class="donation-icon">🍞</div>
+                                <div class="donation-details">
+                                    <div class="donation-name">Artisan Bread</div>
+                                    <div class="donation-info">12 servings • 1 day ago</div>
+                                </div>
+                                <div class="donation-status completed">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Weekly Impact</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="upload" class="content-section">
+                <div class="section-header">
+                    <h1>Upload Food Donation</h1>
+                    <p>Take a photo of your surplus food and let our AI identify it automatically.</p>
+                </div>
+
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Drop your food photo here</h3>
+                            <p>or click to browse files</p>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                        </div>
+                    </div>
+
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">Analyzing image...</div>
+                    </div>
+
+                    <div class="ai-results" id="aiResults" style="display: none;">
+                        <div class="results-header">
+                            <div class="ai-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>AI Analysis Complete</h3>
+                            <p>Here's what our AI detected in your image:</p>
+                        </div>
+
+                        <div class="food-details">
+                            <div class="food-item-detected">
+                                <div class="food-image">
+                                    <img src="https://via.placeholder.com/120x120/FF9800/ffffff?text=🍕" alt="Detected Food">
+                                </div>
+                                <div class="food-info">
+                                    <h4>Fresh Pizza Slices</h4>
+                                    <div class="food-meta">
+                                        <span class="food-category">Italian Cuisine</span>
+                                        <span class="food-freshness">Good Condition</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quantity-selector">
+                                <label>Estimated Servings:</label>
+                                <div class="quantity-input">
+                                    <button class="qty-btn" onclick="decreaseQuantity()">-</button>
+                                    <input type="number" id="quantity" value="15" min="1" max="100">
+                                    <button class="qty-btn" onclick="increaseQuantity()">+</button>
+                                </div>
+                            </div>
+
+                            <div class="additional-info">
+                                <div class="info-group">
+                                    <label>Pickup Time Available:</label>
+                                    <select id="pickupTime">
+                                        <option value="immediate">Immediate</option>
+                                        <option value="1hour">Within 1 hour</option>
+                                        <option value="2hours">Within 2 hours</option>
+                                        <option value="4hours">Within 4 hours</option>
+                                    </select>
+                                </div>
+                                <div class="info-group">
+                                    <label>Special Instructions:</label>
+                                    <textarea placeholder="Any special notes about this donation..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="donation-actions">
+                                <button class="btn-secondary" onclick="resetUpload()">Start Over</button>
+                                <button class="btn-primary" onclick="submitDonation()">
+                                    <i class="fas fa-heart"></i>
+                                    Submit Donation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="content-section">
+                <div class="section-header">
+                    <h1>Donation History</h1>
+                    <p>Track all your past donations and their impact.</p>
+                </div>
+
+                <div class="history-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="scheduled">Scheduled</button>
+                </div>
+
+                <div class="history-list">
+                    <div class="history-item completed" data-status="completed">
+                        <div class="history-image">
+                            <img src="https://via.placeholder.com/80x80/FF9800/ffffff?text=🍕" alt="Donation">
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Fresh Pizza Slices</div>
+                            <div class="history-meta">
+                                <span class="history-date">Today, 2:30 PM</span>
+                                <span class="history-quantity">15 servings</span>
+                                <span class="history-ngo">Hope Community Center</span>
+                            </div>
+                            <div class="history-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Successfully delivered</span>
+                            </div>
+                        </div>
+                        <div class="history-impact">
+                            <div class="impact-number">15</div>
+                            <div class="impact-label">meals provided</div>
+                        </div>
+                    </div>
+
+                    <div class="history-item pending" data-status="pending">
+                        <div class="history-image">
+                            <img src="https://via.placeholder.com/80x80/4CAF50/ffffff?text=🥗" alt="Donation">
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Mixed Salads</div>
+                            <div class="history-meta">
+                                <span class="history-date">Today, 11:15 AM</span>
+                                <span class="history-quantity">8 servings</span>
+                                <span class="history-ngo">Youth Food Bank</span>
+                            </div>
+                            <div class="history-status">
+                                <i class="fas fa-clock"></i>
+                                <span>Awaiting pickup</span>
+                            </div>
+                        </div>
+                        <div class="history-impact">
+                            <div class="impact-number">8</div>
+                            <div class="impact-label">meals pending</div>
+                        </div>
+                    </div>
+
+                    <div class="history-item completed" data-status="completed">
+                        <div class="history-image">
+                            <img src="https://via.placeholder.com/80x80/2196F3/ffffff?text=🍞" alt="Donation">
+                        </div>
+                        <div class="history-details">
+                            <div class="history-title">Artisan Bread</div>
+                            <div class="history-meta">
+                                <span class="history-date">Yesterday, 4:45 PM</span>
+                                <span class="history-quantity">12 servings</span>
+                                <span class="history-ngo">Local Food Pantry</span>
+                            </div>
+                            <div class="history-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Successfully delivered</span>
+                            </div>
+                        </div>
+                        <div class="history-impact">
+                            <div class="impact-number">12</div>
+                            <div class="impact-label">meals provided</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <section id="impact" class="content-section">
+                <div class="section-header">
+                    <h1>Impact Metrics</h1>
+                    <p>See the real difference you're making in your community.</p>
+                </div>
+
+                <div class="impact-overview">
+                    <div class="impact-card-large">
+                        <div class="impact-visual">
+                            <div class="impact-circle">
+                                <div class="circle-progress" data-percentage="75">
+                                    <div class="circle-inner">
+                                        <div class="circle-number" data-target="247">0</div>
+                                        <div class="circle-label">Total Meals</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="impact-details">
+                            <h3>This Month</h3>
+                            <p>You've helped provide 247 meals to families in need, making a significant impact in your community.</p>
+                            <div class="impact-breakdown">
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Food Waste Reduced:</span>
+                                    <span class="breakdown-value">89 lbs</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">Families Helped:</span>
+                                    <span class="breakdown-value">156</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-label">CO2 Emissions Saved:</span>
+                                    <span class="breakdown-value">45 kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Monthly Trend</h3>
+                            <div class="chart-period">
+                                <select id="periodSelect">
+                                    <option value="7days">Last 7 Days</option>
+                                    <option value="30days">Last 30 Days</option>
+                                    <option value="3months">Last 3 Months</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Food Categories</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h3>Achievements</h3>
+                    <div class="achievements-grid">
+                        <div class="achievement-card earned">
+                            <div class="achievement-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="achievement-info">
+                                <h4>First Donation</h4>
+                                <p>Made your first food donation</p>
+                            </div>
+                            <div class="achievement-badge">Earned</div>
+                        </div>
+                        <div class="achievement-card earned">
+                            <div class="achievement-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="achievement-info">
+                                <h4>Community Helper</h4>
+                                <p>Provided 100+ meals</p>
+                            </div>
+                            <div class="achievement-badge">Earned</div>
+                        </div>
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="achievement-info">
+                                <h4>Impact Champion</h4>
+                                <p>Provide 500+ meals</p>
+                            </div>
+                            <div class="achievement-badge">Locked</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NGOs Map Section -->
+            <section id="ngos" class="content-section">
+                <div class="section-header">
+                    <h1>Find NGOs in Chennai</h1>
+                    <p>Discover NGOs near your location that can receive your food donations.</p>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-controls">
+                        <div class="map-filters">
+                            <button class="map-filter-btn active" data-type="all">
+                                <i class="fas fa-circle"></i>
+                                All NGOs
+                            </button>
+                            <button class="map-filter-btn" data-type="food-bank">
+                                <i class="fas fa-utensils"></i>
+                                Food Banks
+                            </button>
+                            <button class="map-filter-btn" data-type="shelter">
+                                <i class="fas fa-home"></i>
+                                Shelters
+                            </button>
+                            <button class="map-filter-btn" data-type="community">
+                                <i class="fas fa-users"></i>
+                                Community Centers
+                            </button>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color active"></div>
+                                <span>Active</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color verified"></div>
+                                <span>Verified</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color urgent"></div>
+                                <span>Urgent Need</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="ngoMap" class="map"></div>
+                </div>
+
+                <div class="ngo-sidebar">
+                    <h3>NGOs in Chennai</h3>
+                    <div class="ngo-list">
+                        <div class="ngo-item active" data-type="food-bank">
+                            <div class="ngo-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="ngo-details">
+                                <div class="ngo-name">Chennai Food Bank</div>
+                                <div class="ngo-distance">2.1 km away</div>
+                                <div class="ngo-status">Active • Verified</div>
+                                <div class="ngo-services">Food Distribution, Emergency Relief</div>
+                            </div>
+                        </div>
+                        <div class="ngo-item urgent" data-type="shelter">
+                            <div class="ngo-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="ngo-details">
+                                <div class="ngo-name">Hope Shelter</div>
+                                <div class="ngo-distance">3.5 km away</div>
+                                <div class="ngo-status">Active • Urgent Need</div>
+                                <div class="ngo-services">Homeless Shelter, Community Meals</div>
+                            </div>
+                        </div>
+                        <div class="ngo-item" data-type="community">
+                            <div class="ngo-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="ngo-details">
+                                <div class="ngo-name">Community Care Center</div>
+                                <div class="ngo-distance">1.8 km away</div>
+                                <div class="ngo-status">Active • Verified</div>
+                                <div class="ngo-services">Community Support, Nutrition Programs</div>
+                            </div>
+                        </div>
+                        <div class="ngo-item" data-type="food-bank">
+                            <div class="ngo-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="ngo-details">
+                                <div class="ngo-name">Tamil Nadu Food Relief</div>
+                                <div class="ngo-distance">4.2 km away</div>
+                                <div class="ngo-status">Active • Verified</div>
+                                <div class="ngo-services">Food Distribution, Family Support</div>
+                            </div>
+                        </div>
+                        <div class="ngo-item urgent" data-type="shelter">
+                            <div class="ngo-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="ngo-details">
+                                <div class="ngo-name">Children's Home</div>
+                                <div class="ngo-distance">5.1 km away</div>
+                                <div class="ngo-status">Active • Urgent Need</div>
+                                <div class="ngo-services">Children's Shelter, Educational Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-animation">
+                <div class="checkmark">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h2>Donation Submitted!</h2>
+            <p>Thank you for your contribution. Your food donation has been successfully submitted and will be picked up soon.</p>
+            <div class="success-details">
+                <div class="detail-item">
+                    <span class="detail-label">Estimated Impact:</span>
+                    <span class="detail-value">15 meals provided</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Pickup Time:</span>
+                    <span class="detail-value">Within 2 hours</span>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="closeModal('successModal')">Continue</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/donor.js"></script>
+</body>
+</html>
